@@ -1,15 +1,16 @@
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import colors from '../theme/colors';
 
 const tabs = [
-  { icon: 'home', label: 'Home' },
-  { icon: 'search', label: 'Search' },
-  { icon: 'add-circle', label: 'Add Post' },
-  { icon: 'notifications', label: 'Alerts' },
-  { icon: 'person', label: 'Profile' },
+  { icon: 'home', label: 'Home', route: 'Home' },
+  { icon: 'search', label: 'Search', route: 'Explore' },
+  { icon: 'add-circle', label: 'Add Post', route: 'CreatePost' },
+  { icon: 'notifications', label: 'Notifications', route: 'Alerts' },
+  { icon: 'person', label: 'Profile', route: 'Profile' },
 ];
 
-export default function Navbar({ activeTab = 0 }) {
+export default function Navbar({ activeTab = 0, navigation }) {
   return (
     <View style={styles.shell}>
       <View style={styles.container}>
@@ -17,12 +18,17 @@ export default function Navbar({ activeTab = 0 }) {
           const isActive = index === activeTab;
 
           return (
-            <TouchableOpacity key={tab.label} style={styles.tab}>
+            <TouchableOpacity
+              key={tab.label}
+              style={styles.tab}
+              onPress={() => navigation?.navigate(tab.route)}
+              activeOpacity={0.85}
+            >
               <View style={[styles.iconWrap, isActive && styles.activeIconWrap]}>
                 <Ionicons
                   name={tab.icon}
                   size={18}
-                  color={isActive ? '#ffffff' : '#000000'}
+                  color={isActive ? colors.white : colors.midnightBlue}
                 />
               </View>
               <Text style={[styles.label, isActive && styles.activeLabel]}>{tab.label}</Text>
@@ -36,14 +42,14 @@ export default function Navbar({ activeTab = 0 }) {
 
 const styles = StyleSheet.create({
   shell: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.platinum,
     paddingHorizontal: 16,
     paddingTop: 6,
     paddingBottom: 14,
   },
   container: {
     flexDirection: 'row',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.white,
     borderRadius: 26,
     paddingVertical: 10,
     shadowColor: '#000000',
@@ -63,20 +69,20 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.white,
     borderWidth: 1,
-    borderColor: '#1459b8',
+    borderColor: colors.coolCerulean,
     marginBottom: 4,
   },
   activeIconWrap: {
-    backgroundColor: '#1459b8',
+    backgroundColor: colors.midnightBlue,
   },
   label: {
     fontSize: 10,
-    color: '#000000',
+    color: colors.midnightBlue,
     fontWeight: '600',
   },
   activeLabel: {
-    color: '#1459b8',
+    color: colors.midnightBlue,
   },
 });

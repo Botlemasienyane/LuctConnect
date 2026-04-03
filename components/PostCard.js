@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Avatar from './Avatar';
+import colors from '../theme/colors';
 
 export default function PostCard({
   username,
@@ -13,10 +15,16 @@ export default function PostCard({
   category,
   location,
 }) {
+  const [isLiked, setIsLiked] = useState(false);
+  const [commentActive, setCommentActive] = useState(false);
+  const [shareActive, setShareActive] = useState(false);
+
+  const likeCount = likes + (isLiked ? 1 : 0);
+
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <Avatar size={46} uri={avatarUri} borderColor="#1459b8" />
+        <Avatar size={46} uri={avatarUri} borderColor={colors.coolCerulean} />
         <View style={styles.headerText}>
           <Text style={styles.username}>{username}</Text>
           <View style={styles.metaRow}>
@@ -25,8 +33,8 @@ export default function PostCard({
             <Text style={styles.location}>{location}</Text>
           </View>
         </View>
-        <TouchableOpacity style={styles.moreButton}>
-          <Ionicons name="ellipsis-horizontal" size={18} color="#000000" />
+        <TouchableOpacity style={styles.moreButton} activeOpacity={0.85}>
+          <Ionicons name="ellipsis-horizontal" size={18} color={colors.midnightBlue} />
         </TouchableOpacity>
       </View>
 
@@ -38,8 +46,8 @@ export default function PostCard({
 
       <View style={styles.stats}>
         <View style={styles.reactionPill}>
-          <Ionicons name="heart" size={12} color="#ffffff" />
-          <Text style={styles.reactionText}>{likes} appreciations</Text>
+          <Ionicons name="heart" size={12} color={colors.heartRed} />
+          <Text style={styles.reactionText}>{likeCount} Likes</Text>
         </View>
         <Text style={styles.statsText}>{comments} comments</Text>
       </View>
@@ -47,16 +55,40 @@ export default function PostCard({
       <View style={styles.divider} />
 
       <View style={styles.actions}>
-        <TouchableOpacity style={styles.actionBtn}>
-          <Ionicons name="heart-outline" size={16} color="#1459b8" />
-          <Text style={styles.actionText}>Appreciate</Text>
+        <TouchableOpacity
+          style={[styles.actionBtn, isLiked && styles.activeActionBtn]}
+          onPress={() => setIsLiked((value) => !value)}
+          activeOpacity={0.85}
+        >
+          <Ionicons
+            name={isLiked ? 'heart' : 'heart-outline'}
+            size={16}
+            color={colors.heartRed}
+          />
+          <Text style={[styles.actionText, styles.likeText]}>Like</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.actionBtn}>
-          <Ionicons name="chatbubble-ellipses-outline" size={16} color="#1459b8" />
+        <TouchableOpacity
+          style={[styles.actionBtn, commentActive && styles.activeActionBtn]}
+          onPress={() => setCommentActive((value) => !value)}
+          activeOpacity={0.85}
+        >
+          <Ionicons
+            name="chatbubble-ellipses-outline"
+            size={16}
+            color={commentActive ? colors.midnightBlue : colors.coolCerulean}
+          />
           <Text style={styles.actionText}>Comment</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.actionBtn}>
-          <Ionicons name="paper-plane-outline" size={16} color="#1459b8" />
+        <TouchableOpacity
+          style={[styles.actionBtn, shareActive && styles.activeActionBtn]}
+          onPress={() => setShareActive((value) => !value)}
+          activeOpacity={0.85}
+        >
+          <Ionicons
+            name="paper-plane-outline"
+            size={16}
+            color={shareActive ? colors.midnightBlue : colors.coolCerulean}
+          />
           <Text style={styles.actionText}>Share</Text>
         </TouchableOpacity>
       </View>
@@ -66,7 +98,7 @@ export default function PostCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.white,
     marginHorizontal: 16,
     marginBottom: 16,
     paddingVertical: 14,
@@ -77,7 +109,7 @@ const styles = StyleSheet.create({
     shadowRadius: 16,
     elevation: 4,
     borderWidth: 1,
-    borderColor: '#1459b8',
+    borderColor: colors.lightBlueGrey,
   },
   header: {
     flexDirection: 'row',
@@ -92,7 +124,7 @@ const styles = StyleSheet.create({
   username: {
     fontWeight: '800',
     fontSize: 15,
-    color: '#000000',
+    color: colors.midnightBlue,
   },
   metaRow: {
     flexDirection: 'row',
@@ -101,24 +133,24 @@ const styles = StyleSheet.create({
   },
   time: {
     fontSize: 12,
-    color: '#000000',
+    color: colors.textMuted,
   },
   metaDot: {
     marginHorizontal: 6,
-    color: '#1459b8',
+    color: colors.coolCerulean,
     fontSize: 11,
   },
   location: {
     fontSize: 12,
-    color: '#000000',
+    color: colors.textMuted,
   },
   moreButton: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.platinum,
     borderWidth: 1,
-    borderColor: '#1459b8',
+    borderColor: colors.lightBlueGrey,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -126,8 +158,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginHorizontal: 14,
     marginBottom: 10,
-    backgroundColor: '#1459b8',
-    color: '#ffffff',
+    backgroundColor: colors.babyBlueEyes,
+    color: colors.midnightBlue,
     fontSize: 11,
     fontWeight: '700',
     paddingHorizontal: 10,
@@ -137,7 +169,7 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 14,
     fontSize: 14,
-    color: '#000000',
+    color: colors.midnightBlue,
     lineHeight: 21,
     marginBottom: 12,
   },
@@ -155,25 +187,27 @@ const styles = StyleSheet.create({
   },
   statsText: {
     fontSize: 13,
-    color: '#000000',
+    color: colors.textMuted,
   },
   reactionPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1459b8',
+    backgroundColor: colors.platinum,
+    borderWidth: 1,
+    borderColor: colors.lightBlueGrey,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 999,
   },
   reactionText: {
-    color: '#ffffff',
+    color: colors.midnightBlue,
     fontSize: 12,
     fontWeight: '700',
     marginLeft: 6,
   },
   divider: {
     height: 1,
-    backgroundColor: '#1459b8',
+    backgroundColor: colors.platinum,
     marginHorizontal: 14,
   },
   actions: {
@@ -190,14 +224,20 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginHorizontal: 4,
     borderRadius: 14,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.white,
     borderWidth: 1,
-    borderColor: '#1459b8',
+    borderColor: colors.lightBlueGrey,
+  },
+  activeActionBtn: {
+    backgroundColor: colors.platinum,
   },
   actionText: {
     fontSize: 13,
-    color: '#1459b8',
+    color: colors.midnightBlue,
     fontWeight: '700',
     marginLeft: 6,
+  },
+  likeText: {
+    color: colors.heartRed,
   },
 });
